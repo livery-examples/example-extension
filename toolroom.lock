@@ -1,0 +1,112 @@
+schema = 1
+hosts = [
+  "macos-arm",
+  "macos-x64",
+  "linux-x64",
+  "linux-arm",
+  "windows-x64",
+  "windows-arm",
+]
+
+[tools.basedpyright]
+version = "1.40.2"
+source = "https://tools.livery.sh/"
+
+[tools.git_cliff]
+version = "2.14.2"
+source = "https://tools.livery.sh/"
+
+[tools.git_cliff.hosts]
+linux-arm = "sha256:ceac8acdb4f0dc7820f67d34afe0735ff2a1cfcc90e065a1a1ce1ff908978074"
+linux-x64 = "sha256:5e1df2b17aa3ef9b09e2c4fa08244a3b196a32fa60b318d7aca6cd268fe5a9e7"
+macos-arm = "sha256:68b8b71884385edafd2cf1fb6d6baa895e982be1daa2d8cef5fba4b3ac45717d"
+macos-x64 = "sha256:31106252d32a9735c297acbaa27b656c41251333f12c6796adf0a594aafef64c"
+windows-arm = "sha256:6831133023789d465225a807df9790d0a0d79d2b2d943f01d9cdfa50f75d0e1a"
+windows-x64 = "sha256:37946bff76aaa19803b6470f8c4b59c394534c2ba51e1421079cf1a470e19361"
+
+[tools.node]
+version = "26.14.0"
+source = "https://tools.livery.sh/"
+
+[tools.node.hosts]
+linux-arm = "sha256:831a9807f01153ffb37ecf46e3c43dabebb16d121d0b86c65aa80cbda1665ded"
+linux-x64 = "sha256:0c385b41d59458346e68a05161bca1ba3ebba3969592b319138d0d769dc69e30"
+macos-arm = "sha256:a14a3e158a33b8e796fdc25bb3bcfea9c47d904c784a15749571c9acf01ea28f"
+macos-x64 = "sha256:d0c03c17ef5df3404e6627aab0ce204068b728dfa2731b2eaa73232b8412eb5a"
+windows-arm = "sha256:849c8a0c83c7b14d4291272eb9446f22f89080e5467ebcb15a2d2c5b1bcc5e05"
+windows-x64 = "sha256:acf50e0fd5c30394e42b3c7c05d2bdae78b8659ff7adc788ea084f24c1caf8a1"
+
+[tools.pytest]
+version = "9.2.0"
+source = "https://tools.livery.sh/"
+
+[tools.pytest.graph]
+format = "pylock"
+digest = "sha256:772603263e2b3619be03969ede92669e464f26fa8b5a4cc9d3d48cac8b3fb92e"
+by = "uv 0.13.12"
+content = '''
+lock-version = "1.0"
+created-by = "uv"
+requires-python = ">=3.11"
+
+[[packages]]
+name = "colorama"
+version = "0.4.6"
+marker = "sys_platform == 'win32'"
+sdist = { url = "https://files.pythonhosted.org/packages/d8/53/6f443c9a4a8358a93a6792e2acffb9d9d5cb0a5cfd8802644b7b1c9a02e4/colorama-0.4.6.tar.gz", upload-time = 2022-10-25T02:36:22Z, size = 27697, hashes = { sha256 = "08695f5cb7ed6e0531a20572697297273c47b8cae5a63ffc6d6ed5c201be6e44" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/d1/d6/3965ed04c63042e047cb6a3e6ed1a63a35087b6a609aa3a15ed8ac56c221/colorama-0.4.6-py2.py3-none-any.whl", upload-time = 2022-10-25T02:36:20Z, size = 25335, hashes = { sha256 = "4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6" } }]
+
+[[packages]]
+name = "iniconfig"
+version = "2.3.1"
+sdist = { url = "https://files.pythonhosted.org/packages/01/e1/2069291243c926a2ff1cd706c7f3eeb9b62144bf60f77c9fb9ff2fb26bd3/iniconfig-2.3.1.tar.gz", upload-time = 2026-10-06T22:48:38Z, size = 21209, hashes = { sha256 = "67f4b9c50da0dedf52af349e7749a80a9057a5031199791b906c3bb3ae878960" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/56/43/4ca9e49d27a1fcf6bece6f6aec0ea46bb9112489b93d4b688fb415457bdb/iniconfig-2.3.1-py3-none-any.whl", upload-time = 2026-10-06T22:48:36Z, size = 7552, hashes = { sha256 = "9121e2c1fdb355232495be3194c8dfe87ccc2d5dee45947b78e68f499790d7a7" } }]
+
+[[packages]]
+name = "packaging"
+version = "26.4"
+sdist = { url = "https://files.pythonhosted.org/packages/c3/75/ffb1dc0ed12352139fb4ca0e3fde4325a23e3d0f3f40efe89717bc4f557b/packaging-26.4.tar.gz", upload-time = 2026-11-23T21:44:11Z, size = 355877, hashes = { sha256 = "c4b671c41ddb9bf26e543c37723610d28fb6bf7affc4da17cf048d419d2c062a" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl", upload-time = 2026-11-23T21:44:09Z, size = 140049, hashes = { sha256 = "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2" } }]
+
+[[packages]]
+name = "pluggy"
+version = "1.7.0"
+sdist = { url = "https://files.pythonhosted.org/packages/bf/db/7fc19e6f2dc92a966727031389fc2e08b558f0f25eb7403c1119ad4713cd/pluggy-1.7.0.tar.gz", upload-time = 2026-10-15T09:50:58Z, size = 123304, hashes = { sha256 = "d1eaa46ebb595891b860ab086b4d09c8588af65ebd4361b8e8f4bb8920b90ba8" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/40/9e/2b38731e0fc536806f16490e1a12d7f0dc2a1235aa8cc07bcc75416a7daa/pluggy-1.7.0-py3-none-any.whl", upload-time = 2026-10-15T09:50:56Z, size = 27082, hashes = { sha256 = "7dd7b0d8832ba3cb632c306926ded123429211b83641b35dc5c41ad2d34f9bec" } }]
+
+[[packages]]
+name = "pygments"
+version = "2.21.0"
+sdist = { url = "https://files.pythonhosted.org/packages/49/2e/ced460408999b33da6b31b0021b0f37d329e202d4169aeb164493778f25b/pygments-2.21.0.tar.gz", upload-time = 2026-08-17T08:02:48Z, size = 5005329, hashes = { sha256 = "610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/71/46/17f022dd3e953bf20a04a028a21ec746d942f8d2af30fa0f124fa0e6a684/pygments-2.21.0-py3-none-any.whl", upload-time = 2026-08-17T08:02:44Z, size = 1250147, hashes = { sha256 = "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9" } }]
+
+[[packages]]
+name = "pytest"
+version = "9.2.0"
+sdist = { url = "https://files.pythonhosted.org/packages/79/42/bb4641652e58dedeac2ec51abc1f8cae4fee4ec63899a0999016229a0f2a/pytest-9.2.0.tar.gz", upload-time = 2026-10-27T21:30:20Z, size = 1797555, hashes = { sha256 = "97c4f3b1f3c7414aa36465e09b8220f1d03627993bd51b1282e193753c80557b" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/51/39/1f5d8c8877a0fa327db959c19341d4be61660de1ab6b7391f9eb805bcd67/pytest-9.2.0-py3-none-any.whl", upload-time = 2026-10-27T21:30:19Z, size = 411776, hashes = { sha256 = "07acdcf88ec174f907dc01af70bf52d49b014bbab03faeeade31c96b18c2e588" } }]
+'''
+
+[tools.ruff]
+version = "0.17.6"
+source = "https://tools.livery.sh/"
+
+[tools.ruff.hosts]
+linux-arm = "sha256:b9d069587bd22fa7f7a12db0ff9df44c1a9cb23108837f2ee811024cb9a127cf"
+linux-x64 = "sha256:342ede8cff6ee81d2d2c7051a30cebfa943c0a8122f0c525a0fdcd871c96531a"
+macos-arm = "sha256:b57ea42bdea82b98a71860dd7474239a6b7e2e8ebd870f6e6d841bcd7eda9dc8"
+macos-x64 = "sha256:b97a2729ff7b56bb3845269c80c94769e2e28a8dd062b121044e6e32d3dc4b87"
+windows-arm = "sha256:bf58444c7943675b6f472551793fad45b968c56e7b7704f95ecf1e68fe856ed4"
+windows-x64 = "sha256:ccd07c602634ab47e842d1fbcba079667404f246850ddb8a253d5606cd8dc483"
+
+[tools.uv]
+version = "0.13.12"
+source = "https://tools.livery.sh/"
+
+[tools.uv.hosts]
+linux-arm = "sha256:c9436c64b8412fd0e1a1e2ab75809e885be7d344b2d9eafce1fe806f2f48859b"
+linux-x64 = "sha256:24f8932d717646c4a932bf3d58865abd4df585f3f7a9a0f6a9ac5aebbdb287a6"
+macos-arm = "sha256:97bd439a4164a08e313a5a81a1f28ba69409f02f8e2746fb7a5345f584403784"
+macos-x64 = "sha256:29b331a9b63a94ba54a5ecc735e02551e92c95040641e192030ba7abe7405822"
+windows-arm = "sha256:b1f722aa9f1b66aeedc4e8a78e0a1ad6839687c33adcc32fc3df151210e0e138"
+windows-x64 = "sha256:c1cbed5bac4850922f051b49d76bf4eb85f6584d18d9931755e998b2cd77f0f6"

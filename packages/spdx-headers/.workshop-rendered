@@ -1,0 +1,18 @@
+{
+  "$once": [
+    "CHANGELOG.md",
+    "LICENSE",
+    "README.md",
+    "docs/index.md",
+    "docs/nav.toml",
+    "pyproject.toml",
+    "src/acme/spdx/headers/__init__.py",
+    "src/acme/spdx/headers/_app.py",
+    "src/acme/spdx/headers/_tasks.py",
+    "src/acme/spdx/headers/content/fragments/rules.headers.md",
+    "src/acme/spdx/headers/extension.toml",
+    "src/acme/spdx/headers/py.typed",
+    "tests/test_headers_package.py"
+  ],
+  "cliff.toml": "cb377774af35c77bf327be1c0670e6a80add03de3851ff41beb27768502aa771"
+}

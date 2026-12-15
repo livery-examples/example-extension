@@ -1,0 +1,17 @@
+[workspace]
+name = "example-extension"
+description = "Self-hosted custom workshop extension (spdx-headers) and branded CLI example."
+namespace = "acme"
+authors = [{ name = "Willem Kokke", email = "willem@humain-studios.com" }]
+copyright-year = "2026"
+extensions = ["acme.spdx.headers", "basedpyright", "changelog", "mkdocstrings", "pages", "pytest", "python", "ruff", "ssh", "workflow"]
+
+[forge]
+kind = "github"
+
+[toolroom]
+index = "https://tools.livery.sh/"
+
+[ci]
+runners = ["ubuntu-latest"]
+required-context = "gate"
