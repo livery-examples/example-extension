@@ -1,15 +1,10 @@
-# Seeded from the python-library template at
-# birth; this file is the workspace's own. Edit it directly:
-# nothing rewrites it.
-"""acme-spdx-headers: a package of the example-extension workspace."""
+# SPDX-License-Identifier: MIT
+"""Self-hosted workshop extension enforcing SPDX license headers."""
 
 from __future__ import annotations
 
-__all__ = ["__version__", "hello"]
+from acme.spdx.headers._steps import check_files, configured_spdx, expected_header
 
 __version__ = "0.0.0"
 
-
-def hello() -> str:
-    """Return the placeholder greeting; replace with the real API."""
-    return "hello from acme-spdx-headers"
+__all__ = ["__version__", "check_files", "configured_spdx", "expected_header"]

@@ -2,16 +2,49 @@
 name = "example-extension"
 description = "Self-hosted custom workshop extension (spdx-headers) and branded CLI example."
 namespace = "acme"
-authors = [{ name = "Willem Kokke", email = "willem@humain-studios.com" }]
+authors = [{ name = "Willem Kokke", email = "mail@willem.net" }]
 copyright-year = "2026"
-extensions = ["acme.spdx.headers", "basedpyright", "changelog", "mkdocstrings", "pages", "pytest", "python", "ruff", "ssh", "workflow"]
+extensions = [
+    "acme.spdx.headers",
+    "basedpyright",
+    "changelog",
+    "mkdocstrings",
+    "pages",
+    "pytest",
+    "python",
+    "ruff",
+    "ssh",
+    "workflow",
+]
 
 [forge]
 kind = "github"
 
+[owners]
+users = ["willemkokke"]
+
+[headers]
+spdx = "MIT"
+
+[dependencies]
+exclude-newer = "30d"
+exclude-newer-allow = ["livery-*"]
+
 [toolroom]
 index = "https://tools.livery.sh/"
 
+[[registries.python]]
+store = "releases"
+
 [ci]
-runners = ["ubuntu-latest"]
+runners = ["linux", "macos", "windows"]
+pull-request-runners = ["linux"]
 required-context = "gate"
+main-check = "if-unproved"
+
+[[ci.tasks]]
+trigger = "scheduled"
+task = "workflow.canary"
+args = ["--armed", "--release", "--keep-releases=5"]
+access = "write"
+once = true

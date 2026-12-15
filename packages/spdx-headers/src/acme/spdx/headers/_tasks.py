@@ -1,22 +1,39 @@
-# Seeded from the workshop-extension template at
-# birth; this file is the workspace's own. Edit it directly:
-# nothing rewrites it.
-"""acme.spdx.headers's task surface, mounted through the extensions list.
+# SPDX-License-Identifier: MIT
+"""``acme.spdx.headers`` task surface, mounted through ``[workspace] extensions``."""
 
-The workspace contract's ``[workspace] extensions`` entry is the whole
-of discovery, and the branded App mounts the same module.
-The group below is this extension's namespace: hang the extension's own
-verbs on it, or leave it empty while the extension ships content alone.
-"""
+from __future__ import annotations
 
-from livery.footman import group
+from typing import Annotated
 
-headers = group(
-    "headers",
-    help="the headers extension's verbs",
+from livery.footman import doc, fail, group
+from livery.workshop import workspace_root
+
+from acme.spdx.headers._steps import (
+    check_files,
+    configured_spdx,
+    expected_header,
+    python_sources,
 )
 
-# @headers.task(name="hello")
-# def hello() -> None:
-#     """Say which extension answered."""
-#     print("acme.spdx.headers")
+headers = group("headers", help="SPDX license header checks and fixes")
+
+
+@headers.task(name="check")
+def headers_check(
+    fix: Annotated[bool, doc("prepend missing SPDX headers in place")] = False,
+) -> None:
+    """Verify (or insert with ``--fix``) SPDX license headers across Python sources."""
+    root = workspace_root()
+    if root is None:
+        fail("no workspace: no workshop.toml above the working directory")
+    spdx = configured_spdx(root)
+    if not spdx:
+        print("  spdx-headers: [headers] spdx is not configured; nothing to check")
+        return
+    missing, fixed = check_files(root, python_sources(root), spdx=spdx, fix=fix)
+    for path in fixed:
+        print(f"  spdx-headers: added header to {path.relative_to(root)}")
+    if missing:
+        listed = "\n".join(f"  {path.relative_to(root)}" for path in missing)
+        fail(f"missing `{expected_header(spdx)}` header in:\n{listed}")
+    print(f"  spdx-headers: all Python sources carry `{expected_header(spdx)}`")

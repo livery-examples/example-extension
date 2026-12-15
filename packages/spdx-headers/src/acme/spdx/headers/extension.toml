@@ -1,14 +1,21 @@
-# Seeded from the workshop-extension template at
-# birth; this file is the workspace's own. Edit it directly:
-# nothing rewrites it.
-#
-# What the workshop mounts acme.spdx.headers from, read at every mount
-# without importing the extension.
+# Self-hosted workshop extension enforcing SPDX license headers on Python sources.
 
 [extension]
-# What the extension does, in a sentence or two: the agent's guidance
-# and the site's development pages open its block with it.
-description = "acme-spdx-headers: a package of the example-extension workspace."
+description = "Enforces an SPDX-License-Identifier header on every Python source file in the workspace, with --fix support and a branded spdx-headers CLI."
 api-version = 1
-# The footman plugin that carries this extension's verbs.
 plugin = "acme.spdx.headers"
+
+[contract.root.headers]
+types = ["table"]
+doc = "SPDX license header enforcement settings"
+
+[contract.root.headers.spdx]
+types = ["str"]
+doc = "required SPDX-License-Identifier string (e.g. 'MIT' or 'Apache-2.0')"
+
+[phases.lint.spdx-headers]
+main = "acme.spdx.headers._steps:check_spdx"
+extensions = ["python"]
+
+[phases.lint.spdx-headers.inputs]
+reads = [{ category = "source", suffixes = [".py"] }]

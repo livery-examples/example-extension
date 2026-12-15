@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 # Seeded from the workshop-extension template at
 # birth; this file is the workspace's own. Edit it directly:
 # nothing rewrites it.
