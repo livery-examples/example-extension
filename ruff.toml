@@ -3,7 +3,7 @@
 # own; an edit anywhere else is drift.
 line-length = 88
 target-version = "py311"
-src = ["packages/spdx-headers/src", "packages/spdx-headers/tests", ]
+src = ["packages/**/src", "packages/**/tests"]
 # The cache lives with the workshop's state, never in the root.
 cache-dir = ".workshop/.cache/ruff"
 
