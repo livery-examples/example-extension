@@ -197,7 +197,7 @@ jobs:
       - name: Govern
         env:
           FORGE_ADMIN_TOKEN: ${{ secrets.FORGE_ADMIN_TOKEN }}
-        run: uv run --isolated --no-project --with livery-workshop==0.17.0 -- python -I -m livery.workshop._govern_entry --if-changed
+        run: uv run --isolated --no-project --with livery-workshop==0.18.0 -- python -I -m livery.workshop._govern_entry --if-changed
   # The forge's pages deploy of the site the gate job uploaded: no
   # checkout and no entry, the pages environment alone.
   pages:
