@@ -1,5 +1,5 @@
 version = 1
-revision = 5
+revision = 3
 requires-python = ">=3.11"
 resolution-markers = [
     "python_full_version >= '3.11.5'",
@@ -7,28 +7,28 @@ resolution-markers = [
 ]
 
 [options]
-exclude-newer = "0001-01-01T00:00:00Z" # This has no effect and is included for backwards compatibility when using relative exclude-newer values.
+exclude-newer = "2026-11-16T18:14:51.195315Z"
 exclude-newer-span = "P30D"
 
 [options.exclude-newer-package]
-livery-extensions-basedpyright = false
 livery-extensions-changelog = false
-livery-extensions-docs = false
-livery-extensions-mkdocstrings = false
 livery-extensions-pages = false
 livery-extensions-pytest = false
-livery-extensions-python = false
 livery-extensions-ruff = false
-livery-extensions-ssh = false
-livery-extensions-workflow = false
-livery-footman = false
-livery-forge = false
 livery-git = false
-livery-lodge = false
-livery-strongroom = false
 livery-toolroom = false
 livery-toolroom-env = false
+livery-footman = false
+livery-extensions-docs = false
+livery-extensions-workflow = false
+livery-forge = false
 livery-toolroom-registry = false
+livery-strongroom = false
+livery-extensions-basedpyright = false
+livery-lodge = false
+livery-extensions-ssh = false
+livery-extensions-python = false
+livery-extensions-mkdocstrings = false
 livery-workshop = false
 
 [manifest]
@@ -142,7 +142,6 @@ wheels = [
 name = "example-extension"
 version = "0.0.1"
 source = { virtual = "." }
-default-groups = ["dev", "docs"]
 
 [package.dev-dependencies]
 dev = [
@@ -304,16 +303,16 @@ wheels = [
 
 [[package]]
 name = "livery-extensions-pages"
-version = "0.0.1"
+version = "0.0.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "livery-footman" },
     { name = "livery-forge" },
     { name = "livery-workshop" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/65/b5/a55e06f0acb91774c8a24c9eb3632885f4cf0d3c37e6a547206beb75efdb/livery_extensions_pages-0.0.1.tar.gz", hash = "sha256:09f32855e6a0501f1d526e131b7b7fcb7b97621a07fbd3cf27215b1a0b261223", size = 6327, upload-time = "2026-12-16T12:20:25.797Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/be/c0/7b7d62a14d40d745486c7c6a26797b7d2e008ba21063dc900826fdc0f5db/livery_extensions_pages-0.0.2.tar.gz", hash = "sha256:ff8a1c51b00161edcc2419112aba12382967d92bfb47c9108c222b28f9624ab3", size = 6383, upload-time = "2026-12-16T18:12:09.112Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/a1/5c/64f02ec20c105e2223001eef69526d1af867170a352426a7267b785e7ba5/livery_extensions_pages-0.0.1-py3-none-any.whl", hash = "sha256:57f1d0f40ca6c1195a23ec64d28ee678f05d49771f7516ec34d49952235391ed", size = 9070, upload-time = "2026-12-16T12:20:25.02Z" },
+    { url = "https://files.pythonhosted.org/packages/99/08/7f386610c2ee6b0fee69102b004cc00fc3540577ee3a4373b5dad80a57ba/livery_extensions_pages-0.0.2-py3-none-any.whl", hash = "sha256:ad9119d3756057ff50f395a170253ff73a1e715f87d3dca1b6690be9931120cd", size = 9130, upload-time = "2026-12-16T18:12:08.414Z" },
 ]
 
 [[package]]
@@ -359,15 +358,15 @@ wheels = [
 
 [[package]]
 name = "livery-extensions-ssh"
-version = "0.1.0"
+version = "0.1.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "livery-footman" },
     { name = "livery-workshop" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/e0/34/ccdc07502524c51e17213ec139daf06b80795761e1177b9a0bb3cfb3faa1/livery_extensions_ssh-0.1.0.tar.gz", hash = "sha256:fdd291d4ce99a653e90d798bbbd76774ccea211dc20fb0f1f1137ae3fdbf3f3c", size = 16451, upload-time = "2026-12-15T23:08:07.569Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/11/35/61e4acc306dc7c0f73d4fab0e7d93de108fbe94f59da41e6c3aa4e4d19e2/livery_extensions_ssh-0.1.1.tar.gz", hash = "sha256:7ba454d12503a155372e843f1e8a90b5ccc856dd2e64cb0363746f7fe3dfe28d", size = 16587, upload-time = "2026-12-16T18:12:09.74Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/1a/30/59a54d2657c11247b261e7d518f1aa0d76d57ded485e70625a3a4769f973/livery_extensions_ssh-0.1.0-py3-none-any.whl", hash = "sha256:4c670de5bb3064d9460c6c5529b92ae3077110036b9b57a71409e649bb661724", size = 20616, upload-time = "2026-12-15T23:08:06.809Z" },
+    { url = "https://files.pythonhosted.org/packages/dd/b3/52479a9148c64bcb7f13279e9f6afca9a929cef783141686755f796f30d6/livery_extensions_ssh-0.1.1-py3-none-any.whl", hash = "sha256:0a9dc422481bfb63724793a47da6b5217e18da3978b06ce59ad30f87d5c227c0", size = 20778, upload-time = "2026-12-16T18:12:08.421Z" },
 ]
 
 [[package]]
@@ -450,7 +449,7 @@ wheels = [
 
 [[package]]
 name = "livery-workshop"
-version = "0.19.1"
+version = "0.19.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "livery-footman" },
@@ -461,9 +460,9 @@ dependencies = [
     { name = "livery-toolroom-env" },
     { name = "minijinja" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/f6/38/8cba799d20503c844d9ae5355619f74c11eb6c25bc437ed5eda0cf90782f/livery_workshop-0.19.1.tar.gz", hash = "sha256:acf47ddc9ba4d072e91d7a4857ff06fbdf7a7655c8938f8a65f9969fb20b7ddf", size = 882931, upload-time = "2026-12-16T13:19:34.438Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/ef/ae/2d3859db938a668862af4be0bb9b4e1df598fd7e48035e5449618075b992/livery_workshop-0.19.2.tar.gz", hash = "sha256:b5aceeda151312cb2e20d504201e67067ce182597ed1cbfe1dfaad4ee670968b", size = 882988, upload-time = "2026-12-16T18:12:00.669Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/9d/c8/1bcd4c1a2a5b14dd2d62fd88d9afbbd634f24946801d4cab42230e405a1f/livery_workshop-0.19.1-py3-none-any.whl", hash = "sha256:f2527b6921b8a529cb09ec81500c0ef1ea6ffe0ac5a97793784fe0a7162c4882", size = 947545, upload-time = "2026-12-16T13:19:33.18Z" },
+    { url = "https://files.pythonhosted.org/packages/c7/c6/305b77901112096c56f42c880d1f2dbf2d5a70a3d5ea26e8837da1ede91f/livery_workshop-0.19.2-py3-none-any.whl", hash = "sha256:c1990640387772f6d9606f117b58986b2ec609210099fbcd4464a58ff7099a1e", size = 947608, upload-time = "2026-12-16T18:11:58.616Z" },
 ]
 
 [[package]]
@@ -792,8 +791,8 @@ resolution-markers = [
     "python_full_version < '3.11.5'",
 ]
 dependencies = [
-    { name = "markdown" },
-    { name = "pyyaml" },
+    { name = "markdown", marker = "python_full_version < '3.11.5'" },
+    { name = "pyyaml", marker = "python_full_version < '3.11.5'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/f3/fe/ac50ee24a80a1b344e643f6fb626063cc7041b978cd1dd9a7f9963ae1cd1/pymdown_extensions-12.3.tar.gz", hash = "sha256:a7f2a4e0bc60c6e6babfa7922cfb3b01cd640eb00fb208f3c582e12bae00ea67", size = 870532, upload-time = "2026-10-14T22:40:43.252Z" }
 wheels = [
@@ -808,8 +807,8 @@ resolution-markers = [
     "python_full_version >= '3.11.5'",
 ]
 dependencies = [
-    { name = "markdown" },
-    { name = "pyyaml" },
+    { name = "markdown", marker = "python_full_version >= '3.11.5'" },
+    { name = "pyyaml", marker = "python_full_version >= '3.11.5'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/47/b0/c98e5189398dc14ad3fa7d8762bed345d9178a6a3a37e2f6bdfb7cce8f53/pymdown_extensions-13.1.tar.gz", hash = "sha256:e1ecec373677483b7324a47e5b4bf2e0c6614fe8dcdab1dcc6a05ecefd9b527d", size = 897600, upload-time = "2026-11-11T14:08:38.819Z" }
 wheels = [
