@@ -36,6 +36,11 @@ index = "https://tools.livery.sh/"
 [[registries.python]]
 store = "releases"
 
+[[destinations.site]]
+name = "docs"
+path = "site"
+provider = "ssh"
+
 [ci]
 runners = ["linux", "macos", "windows"]
 pull-request-runners = ["linux"]
