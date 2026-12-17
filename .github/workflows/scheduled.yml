@@ -20,6 +20,8 @@ jobs:
   # off cadence or whose if-changed head has not moved since the last
   # verdict does not start; a dispatch by hand runs regardless.
   due:
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     outputs:
       scheduled: ${{ steps.due.outputs.scheduled }}
@@ -33,15 +35,21 @@ jobs:
           WORKSHOP_CONFIG_CACHE_DIR: ${{ runner.temp }}/workshop-config
           _WC_TOKEN: ${{ github.token }}
         run: |
-          _qual=$(printf '%s' "$GITHUB_SERVER_URL" | sed -E 's|^https?://||; s|/$||; s|[^A-Za-z0-9]|_|g' | tr '[:lower:]' '[:upper:]')
+          _qual=$(printf '%s' "$GITHUB_SERVER_URL" | sed -E 's|^https?://||; s|/$||; s|_|__U|g; s|-|__H|g; s|[^A-Za-z0-9_]|_|g' | tr '[:lower:]' '[:upper:]')
           _dest="$WORKSHOP_CONFIG_CACHE_DIR/$_qual/livery-examples/workshop-config"
           mkdir -p "$(dirname "$_dest")"
           _url="${GITHUB_SERVER_URL%/}/livery-examples/workshop-config.git"
-          if [ -n "${_WC_TOKEN:-}" ]; then
-            _url=$(printf '%s' "$_url" | sed -E "s|^(https?://)|\1oauth2:${_WC_TOKEN}@|")
-          fi
+          _origin=$(printf '%s' "$GITHUB_SERVER_URL" | sed -E 's|^(https?://[^/]+).*|\1|')
           if [ ! -d "$_dest/.git" ]; then
-            git -c credential.helper= clone --depth=1 "$_url" "$_dest" || true
+            if [ -n "${_WC_TOKEN:-}" ]; then
+              _b64=$(printf 'oauth2:%s' "$_WC_TOKEN" | base64 | tr -d '\r\n')
+              GIT_CONFIG_COUNT=1 \
+              GIT_CONFIG_KEY_0="http.${_origin}.extraHeader" \
+              GIT_CONFIG_VALUE_0="AUTHORIZATION: Basic ${_b64}" \
+              git -c credential.helper= clone --depth=1 "$_url" "$_dest" || true
+            else
+              git -c credential.helper= clone --depth=1 "$_url" "$_dest" || true
+            fi
           fi
           echo "WORKSHOP_CONFIG_CACHE_DIR=$WORKSHOP_CONFIG_CACHE_DIR" >> "$GITHUB_ENV"
       - uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
@@ -89,15 +97,21 @@ jobs:
           WORKSHOP_CONFIG_CACHE_DIR: ${{ runner.temp }}/workshop-config
           _WC_TOKEN: ${{ secrets.FORGE_TOKEN || github.token }}
         run: |
-          _qual=$(printf '%s' "$GITHUB_SERVER_URL" | sed -E 's|^https?://||; s|/$||; s|[^A-Za-z0-9]|_|g' | tr '[:lower:]' '[:upper:]')
+          _qual=$(printf '%s' "$GITHUB_SERVER_URL" | sed -E 's|^https?://||; s|/$||; s|_|__U|g; s|-|__H|g; s|[^A-Za-z0-9_]|_|g' | tr '[:lower:]' '[:upper:]')
           _dest="$WORKSHOP_CONFIG_CACHE_DIR/$_qual/livery-examples/workshop-config"
           mkdir -p "$(dirname "$_dest")"
           _url="${GITHUB_SERVER_URL%/}/livery-examples/workshop-config.git"
-          if [ -n "${_WC_TOKEN:-}" ]; then
-            _url=$(printf '%s' "$_url" | sed -E "s|^(https?://)|\1oauth2:${_WC_TOKEN}@|")
-          fi
+          _origin=$(printf '%s' "$GITHUB_SERVER_URL" | sed -E 's|^(https?://[^/]+).*|\1|')
           if [ ! -d "$_dest/.git" ]; then
-            git -c credential.helper= clone --depth=1 "$_url" "$_dest" || true
+            if [ -n "${_WC_TOKEN:-}" ]; then
+              _b64=$(printf 'oauth2:%s' "$_WC_TOKEN" | base64 | tr -d '\r\n')
+              GIT_CONFIG_COUNT=1 \
+              GIT_CONFIG_KEY_0="http.${_origin}.extraHeader" \
+              GIT_CONFIG_VALUE_0="AUTHORIZATION: Basic ${_b64}" \
+              git -c credential.helper= clone --depth=1 "$_url" "$_dest" || true
+            else
+              git -c credential.helper= clone --depth=1 "$_url" "$_dest" || true
+            fi
           fi
           echo "WORKSHOP_CONFIG_CACHE_DIR=$WORKSHOP_CONFIG_CACHE_DIR" >> "$GITHUB_ENV"
       - uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
@@ -161,15 +175,21 @@ jobs:
           WORKSHOP_CONFIG_CACHE_DIR: ${{ runner.temp }}/workshop-config
           _WC_TOKEN: ${{ github.token }}
         run: |
-          _qual=$(printf '%s' "$GITHUB_SERVER_URL" | sed -E 's|^https?://||; s|/$||; s|[^A-Za-z0-9]|_|g' | tr '[:lower:]' '[:upper:]')
+          _qual=$(printf '%s' "$GITHUB_SERVER_URL" | sed -E 's|^https?://||; s|/$||; s|_|__U|g; s|-|__H|g; s|[^A-Za-z0-9_]|_|g' | tr '[:lower:]' '[:upper:]')
           _dest="$WORKSHOP_CONFIG_CACHE_DIR/$_qual/livery-examples/workshop-config"
           mkdir -p "$(dirname "$_dest")"
           _url="${GITHUB_SERVER_URL%/}/livery-examples/workshop-config.git"
-          if [ -n "${_WC_TOKEN:-}" ]; then
-            _url=$(printf '%s' "$_url" | sed -E "s|^(https?://)|\1oauth2:${_WC_TOKEN}@|")
-          fi
+          _origin=$(printf '%s' "$GITHUB_SERVER_URL" | sed -E 's|^(https?://[^/]+).*|\1|')
           if [ ! -d "$_dest/.git" ]; then
-            git -c credential.helper= clone --depth=1 "$_url" "$_dest" || true
+            if [ -n "${_WC_TOKEN:-}" ]; then
+              _b64=$(printf 'oauth2:%s' "$_WC_TOKEN" | base64 | tr -d '\r\n')
+              GIT_CONFIG_COUNT=1 \
+              GIT_CONFIG_KEY_0="http.${_origin}.extraHeader" \
+              GIT_CONFIG_VALUE_0="AUTHORIZATION: Basic ${_b64}" \
+              git -c credential.helper= clone --depth=1 "$_url" "$_dest" || true
+            else
+              git -c credential.helper= clone --depth=1 "$_url" "$_dest" || true
+            fi
           fi
           echo "WORKSHOP_CONFIG_CACHE_DIR=$WORKSHOP_CONFIG_CACHE_DIR" >> "$GITHUB_ENV"
       - uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
@@ -216,15 +236,21 @@ jobs:
           WORKSHOP_CONFIG_CACHE_DIR: ${{ runner.temp }}/workshop-config
           _WC_TOKEN: ${{ secrets.FORGE_TOKEN || github.token }}
         run: |
-          _qual=$(printf '%s' "$GITHUB_SERVER_URL" | sed -E 's|^https?://||; s|/$||; s|[^A-Za-z0-9]|_|g' | tr '[:lower:]' '[:upper:]')
+          _qual=$(printf '%s' "$GITHUB_SERVER_URL" | sed -E 's|^https?://||; s|/$||; s|_|__U|g; s|-|__H|g; s|[^A-Za-z0-9_]|_|g' | tr '[:lower:]' '[:upper:]')
           _dest="$WORKSHOP_CONFIG_CACHE_DIR/$_qual/livery-examples/workshop-config"
           mkdir -p "$(dirname "$_dest")"
           _url="${GITHUB_SERVER_URL%/}/livery-examples/workshop-config.git"
-          if [ -n "${_WC_TOKEN:-}" ]; then
-            _url=$(printf '%s' "$_url" | sed -E "s|^(https?://)|\1oauth2:${_WC_TOKEN}@|")
-          fi
+          _origin=$(printf '%s' "$GITHUB_SERVER_URL" | sed -E 's|^(https?://[^/]+).*|\1|')
           if [ ! -d "$_dest/.git" ]; then
-            git -c credential.helper= clone --depth=1 "$_url" "$_dest" || true
+            if [ -n "${_WC_TOKEN:-}" ]; then
+              _b64=$(printf 'oauth2:%s' "$_WC_TOKEN" | base64 | tr -d '\r\n')
+              GIT_CONFIG_COUNT=1 \
+              GIT_CONFIG_KEY_0="http.${_origin}.extraHeader" \
+              GIT_CONFIG_VALUE_0="AUTHORIZATION: Basic ${_b64}" \
+              git -c credential.helper= clone --depth=1 "$_url" "$_dest" || true
+            else
+              git -c credential.helper= clone --depth=1 "$_url" "$_dest" || true
+            fi
           fi
           echo "WORKSHOP_CONFIG_CACHE_DIR=$WORKSHOP_CONFIG_CACHE_DIR" >> "$GITHUB_ENV"
       - uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
