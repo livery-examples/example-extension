@@ -14,5 +14,5 @@
     "src/acme/spdx/headers/py.typed",
     "tests/test_headers_package.py"
   ],
-  "cliff.toml": "809a2ea3675b7d08cecb0df526b872d83bddb90aea99a7a15de002e7e0fb2551"
+  "cliff.toml": "01306abc3d84c13d92ad0195e5e8c2107824e526f12a78b82284adfc64bbb91e"
 }
