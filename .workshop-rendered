@@ -15,9 +15,9 @@
   ".vscode/extensions.json": "1a626aea6721b384c7f776e87bc7518839c74778cc77356c9fe33af27657c044",
   ".vscode/settings.json": "444aebbc43f6086449e90f209c8941d1c0b6b010c24ba30da37b35a302986c53",
   "overrides/main.html": "53494e5a281d3594e480ae54bae04b023ab7467a4a4ed59db81537aafcc23e22",
-  "pyproject.toml": "df66124a0a768ad354256960ad6ee9fec3a2b33d4703d1fd0b4047b73e86ba63",
-  "pyrightconfig.json": "abf774c873a326b948286c8fdbede07f4c647b6db5f4fd54d7106c43808f4fac",
-  "pytest.toml": "e4b6e2cb9030ed39b4ab7fb486f5b44e57d133b10a25d0c86c8af0592b9e0bab",
+  "pyproject.toml": "8d59cbcf6f323c8178df5d2679a7cbda7b746884419c7897d1b5b36318219f45",
+  "pyrightconfig.json": "4fb3a795cbb7aa86a281e3f64d10f2fecc9d461d36a096c9a5db9e78fced5b4f",
+  "pytest.toml": "0427c0469ce00ea442c9c155b73a1596b6c739d8709590edb3643fbd963b9bea",
   "ruff.toml": "3663e0971233c55d742b598aef297136c413e278470f37436eb886194606bf65",
   "tasks.py": "7e8d6b67ae153fbb7f4cd6d10f3a8dc41fd50573fcd9e7a64ee3cf6d8129df1d"
 }
