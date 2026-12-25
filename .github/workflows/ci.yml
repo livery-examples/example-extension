@@ -6,7 +6,7 @@ name: ci
 # test collapse into a single job before gate.
 on:
   pull_request:
-    types: [opened, synchronize, reopened, labeled]
+    types: [opened, synchronize, reopened]
   push:
     branches: [main]
   workflow_dispatch:
@@ -19,7 +19,6 @@ jobs:
   # Plan narrowed PR legs, per-leg tool subsets, and ephemeral plan-meta.
   plan:
     runs-on: ubuntu-latest
-    if: github.event_name != 'pull_request' || github.event.action != 'labeled' || github.event.label.name == 'ci:every-runner'
     permissions:
       contents: read
     outputs:
@@ -87,7 +86,7 @@ jobs:
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ runner.temp }}/uv-cache
-          key: uv-${{ runner.os }}-${{ runner.arch }}-350d870d8d048255
+          key: uv-${{ runner.os }}-${{ runner.arch }}-0ef715e2c2c9bcab
           restore-keys: uv-${{ runner.os }}-${{ runner.arch }}-
       - name: "Enter the workspace"
         shell: bash
@@ -170,6 +169,12 @@ jobs:
             fi
           fi
           unset _WC_TOKEN _WC_JOB_TOKEN
+      - name: "Download plan-meta"
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        continue-on-error: true
+        with:
+          name: plan-meta
+          path: .workshop/plan-meta
       - uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
         with:
           version: "0.13.12"
@@ -178,7 +183,7 @@ jobs:
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ runner.temp }}/uv-cache
-          key: uv-${{ runner.os }}-${{ runner.arch }}-350d870d8d048255
+          key: uv-${{ runner.os }}-${{ runner.arch }}-0ef715e2c2c9bcab
           restore-keys: uv-${{ runner.os }}-${{ runner.arch }}-
       - name: "Cache toolroom"
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -190,8 +195,8 @@ jobs:
             ${{ runner.temp }}/footman/toolroom/dotnet
             ${{ runner.temp }}/footman/toolroom/graphs
             ${{ runner.temp }}/footman/toolroom/indexes
-          key: tools-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('toolroom.lock') }}
-          restore-keys: tools-v2-${{ runner.os }}-${{ runner.arch }}-
+          key: tools-v3-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('toolroom.lock') }}
+          restore-keys: tools-v3-${{ runner.os }}-${{ runner.arch }}-
       - name: "Enter the workspace"
         shell: bash
         env:
@@ -286,6 +291,12 @@ jobs:
             fi
           fi
           unset _WC_TOKEN _WC_JOB_TOKEN
+      - name: "Download plan-meta"
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        continue-on-error: true
+        with:
+          name: plan-meta
+          path: .workshop/plan-meta
       - uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
         with:
           version: "0.13.12"
@@ -294,7 +305,7 @@ jobs:
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ runner.temp }}/uv-cache
-          key: uv-${{ runner.os }}-${{ runner.arch }}-350d870d8d048255
+          key: uv-${{ runner.os }}-${{ runner.arch }}-0ef715e2c2c9bcab
           restore-keys: uv-${{ runner.os }}-${{ runner.arch }}-
       - name: "Cache toolroom"
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -306,8 +317,8 @@ jobs:
             ${{ runner.temp }}/footman/toolroom/dotnet
             ${{ runner.temp }}/footman/toolroom/graphs
             ${{ runner.temp }}/footman/toolroom/indexes
-          key: tools-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('toolroom.lock') }}
-          restore-keys: tools-v2-${{ runner.os }}-${{ runner.arch }}-
+          key: tools-v3-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('toolroom.lock') }}
+          restore-keys: tools-v3-${{ runner.os }}-${{ runner.arch }}-
       - name: "Enter the workspace"
         shell: bash
         env:
@@ -419,7 +430,7 @@ jobs:
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ runner.temp }}/uv-cache
-          key: uv-${{ runner.os }}-${{ runner.arch }}-350d870d8d048255
+          key: uv-${{ runner.os }}-${{ runner.arch }}-0ef715e2c2c9bcab
           restore-keys: uv-${{ runner.os }}-${{ runner.arch }}-
       - name: "Enter the workspace"
         shell: bash

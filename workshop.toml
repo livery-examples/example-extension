@@ -43,7 +43,6 @@ provider = "ssh"
 
 [ci]
 runners = ["linux", "macos", "windows"]
-pull-request-runners = ["linux"]
 required-context = "gate"
 main-check = "if-unproved"
 

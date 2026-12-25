@@ -1,5 +1,0 @@
-# Seeded from the workshop-extension preset at birth; this file is the
-# workspace's own. Edit it directly: nothing rewrites it.
-extensions = ["python"]
-name = "acme-spdx-headers"
-description = "acme-spdx-headers: a package of the example-extension workspace."
