@@ -1,0 +1,1 @@
+{"head": 0.0, "item_tests": {"packages/spdx-headers/tests/test_headers_package.py": 1}, "items": {"packages/spdx-headers/tests/test_headers_package.py": 0.1}, "run": "52147513902", "schema": 1, "scope": "affected", "when": "2026-12-27T17:50:15.715206+00:00"}
