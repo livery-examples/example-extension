@@ -1,0 +1,11 @@
+{
+ "schema": 1,
+ "mined-at": "c857348174cc836770c7f0c3a7835d793eabd2e4",
+ "members": [
+  {
+   "dir": "spdx-headers",
+   "name": "acme-spdx-headers",
+   "version": "0.1.0"
+  }
+ ]
+}

@@ -40,7 +40,7 @@ members = [
 
 [[package]]
 name = "acme-spdx-headers"
-version = "0.0.0"
+version = "0.1.0"
 source = { editable = "packages/spdx-headers" }
 dependencies = [
     { name = "livery-footman" },

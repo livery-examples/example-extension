@@ -20,7 +20,7 @@ build-backend = "uv_build"
 
 [project]
 name = "acme-spdx-headers"
-version = "0.0.0"
+version = "0.1.0"
 description = "acme-spdx-headers: a package of the example-extension workspace."
 readme = "README.md"
 license = "MIT"
