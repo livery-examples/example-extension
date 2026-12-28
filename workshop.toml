@@ -41,8 +41,15 @@ name = "docs"
 path = "site"
 provider = "ssh"
 
+[tests]
+selection = "on"
+
+[subtrees."packages".ci]
+platform-neutral = true
+
 [ci]
 runners = ["linux", "macos", "windows"]
+affected-legs = true
 required-context = "gate"
 main-check = "if-unproved"
 
