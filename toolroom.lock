@@ -1,11 +1,11 @@
 schema = 1
 hosts = [
-  "macos-arm",
-  "macos-x64",
+  "linux-arm64",
   "linux-x64",
-  "linux-arm",
+  "macos-arm64",
+  "macos-x64",
+  "windows-arm64",
   "windows-x64",
-  "windows-arm",
 ]
 
 [tools.basedpyright]
@@ -71,24 +71,24 @@ version = "2.14.2"
 source = "https://tools.livery.sh/"
 
 [tools.git_cliff.hosts]
-linux-arm = "sha256:ceac8acdb4f0dc7820f67d34afe0735ff2a1cfcc90e065a1a1ce1ff908978074"
-linux-x64 = "sha256:5e1df2b17aa3ef9b09e2c4fa08244a3b196a32fa60b318d7aca6cd268fe5a9e7"
-macos-arm = "sha256:68b8b71884385edafd2cf1fb6d6baa895e982be1daa2d8cef5fba4b3ac45717d"
-macos-x64 = "sha256:31106252d32a9735c297acbaa27b656c41251333f12c6796adf0a594aafef64c"
-windows-arm = "sha256:6831133023789d465225a807df9790d0a0d79d2b2d943f01d9cdfa50f75d0e1a"
-windows-x64 = "sha256:37946bff76aaa19803b6470f8c4b59c394534c2ba51e1421079cf1a470e19361"
+linux-arm64 = "sha256:cca435c7cb96b7c413427bc523b94b7b7c4f55b8205a7460d3d65eb8c2b1bd77"
+linux-x64 = "sha256:300b4b9502a5e82257619ee43dac08aa6231fc8178b3f60916cbac8fe60b206d"
+macos-arm64 = "sha256:aada3457c946de4738e30c3b36db8828b4754ee283115acc02fb6ebf42fcd58f"
+macos-x64 = "sha256:4164eb08b31ad3acd57e056ac84f38939197e54ca8a483bc2dcccbdeb03c18dd"
+windows-arm64 = "sha256:38f73c8b2d78b4f68721e3d25a0b0232b35c7fa416a1f768d0d1c788c04af0ef"
+windows-x64 = "sha256:b8d22182b7207f7af1b10ae27ae261726ba519b4f801de7df8cdf532e19a40bd"
 
 [tools.node]
 version = "26.14.0"
 source = "https://tools.livery.sh/"
 
 [tools.node.hosts]
-linux-arm = "sha256:831a9807f01153ffb37ecf46e3c43dabebb16d121d0b86c65aa80cbda1665ded"
-linux-x64 = "sha256:0c385b41d59458346e68a05161bca1ba3ebba3969592b319138d0d769dc69e30"
-macos-arm = "sha256:a14a3e158a33b8e796fdc25bb3bcfea9c47d904c784a15749571c9acf01ea28f"
-macos-x64 = "sha256:d0c03c17ef5df3404e6627aab0ce204068b728dfa2731b2eaa73232b8412eb5a"
-windows-arm = "sha256:849c8a0c83c7b14d4291272eb9446f22f89080e5467ebcb15a2d2c5b1bcc5e05"
-windows-x64 = "sha256:acf50e0fd5c30394e42b3c7c05d2bdae78b8659ff7adc788ea084f24c1caf8a1"
+linux-arm64 = "sha256:76c334f2582c783bc8c0789c87a6290128892ec5c5380d6e4b3a834b3363ae34"
+linux-x64 = "sha256:afe78e2dccd7c4cca7ce56d679bd5dc95adb214614d54dd322f7e5f341882f23"
+macos-arm64 = "sha256:f7ce2e529effa0b73b35293537f287ff45e82c026eadba01ef3e90bf048d03d8"
+macos-x64 = "sha256:442a39b1ba5d0ded7cfddda84799fb7c12305667be1134a2d96654c73575dcac"
+windows-arm64 = "sha256:3914eb4e8aabda28ff388f4364fa2ce4fc4d34d1fd49784def9575155e820aa7"
+windows-x64 = "sha256:b96d6c46a51367cebc91f8ee05967be5faa19c659499bcc46680fbc67f519971"
 
 [tools.pytest]
 version = "9.2.0"
@@ -100,21 +100,21 @@ version = "0.17.6"
 source = "https://tools.livery.sh/"
 
 [tools.ruff.hosts]
-linux-arm = "sha256:b9d069587bd22fa7f7a12db0ff9df44c1a9cb23108837f2ee811024cb9a127cf"
-linux-x64 = "sha256:342ede8cff6ee81d2d2c7051a30cebfa943c0a8122f0c525a0fdcd871c96531a"
-macos-arm = "sha256:b57ea42bdea82b98a71860dd7474239a6b7e2e8ebd870f6e6d841bcd7eda9dc8"
-macos-x64 = "sha256:b97a2729ff7b56bb3845269c80c94769e2e28a8dd062b121044e6e32d3dc4b87"
-windows-arm = "sha256:bf58444c7943675b6f472551793fad45b968c56e7b7704f95ecf1e68fe856ed4"
-windows-x64 = "sha256:ccd07c602634ab47e842d1fbcba079667404f246850ddb8a253d5606cd8dc483"
+linux-arm64 = "sha256:1c863f5dd4fdb51fc13711cdbf8f5ef46a76b310e5c29d3cb8fe87daf672d28a"
+linux-x64 = "sha256:a8cb93791e141d3547506598a9e7551d9e52ae560933a100aacf1e9fbd00fa6b"
+macos-arm64 = "sha256:40343a8ce11f0a35d7f743fa8e7438bd930b1fdc3cb792d4ca26764d13459580"
+macos-x64 = "sha256:42d20529318fbbd34def52ed349f11a14d419a2bc2efeb3ae4e6a3bb3350c391"
+windows-arm64 = "sha256:63b56f30c98f7c1336118867979da784f5eceb4de2d30af2bb9fc2bc0e5ab185"
+windows-x64 = "sha256:e7bec08771b349494c90c14305c735002f4da518c5f9fde7d39a48539feecdfa"
 
 [tools.uv]
-version = "0.13.12"
+version = "0.13.10"
 source = "https://tools.livery.sh/"
 
 [tools.uv.hosts]
-linux-arm = "sha256:c9436c64b8412fd0e1a1e2ab75809e885be7d344b2d9eafce1fe806f2f48859b"
-linux-x64 = "sha256:24f8932d717646c4a932bf3d58865abd4df585f3f7a9a0f6a9ac5aebbdb287a6"
-macos-arm = "sha256:97bd439a4164a08e313a5a81a1f28ba69409f02f8e2746fb7a5345f584403784"
-macos-x64 = "sha256:29b331a9b63a94ba54a5ecc735e02551e92c95040641e192030ba7abe7405822"
-windows-arm = "sha256:b1f722aa9f1b66aeedc4e8a78e0a1ad6839687c33adcc32fc3df151210e0e138"
-windows-x64 = "sha256:c1cbed5bac4850922f051b49d76bf4eb85f6584d18d9931755e998b2cd77f0f6"
+linux-arm64 = "sha256:ef51d98f72d3d1906b2e4415e9daeb80f4b181ecfbedbbd24dc049a4421a91bf"
+linux-x64 = "sha256:9efd5f5c1af076f99953b9ced8b339a38824f94561e47662a4cf66e4e6aedd7c"
+macos-arm64 = "sha256:d80aabfc5e819b43580d18e31a1a906b2f01bb20b9247a9894f940bb3a1a00b8"
+macos-x64 = "sha256:1a6979bdd57ec9083ed60d63ad21b1c736ebeeb3697738c01fe14353ba1208ac"
+windows-arm64 = "sha256:331265637ffce646f122e86e609a61284e63462a860b220c147ef078f1bd22bc"
+windows-x64 = "sha256:dea86ebbe6bbbc57f12da2c9fb07c93402cfbc14374b57f15a515b4f395c177d"
